@@ -1,0 +1,265 @@
+replicaCount: 1
+
+image:
+  repository: opencti/platform                                                                                                         
+  pullPolicy: IfNotPresent
+  tag: "6.6.18"
+
+serviceAccount:
+  create: true
+  name: "opencti-sa"                  
+
+testConnection: true
+
+env:
+  # APP OPENCTI
+  APP__ADMIN__EMAIL: admin@opencti.io
+  APP__ADMIN__PASSWORD: Test1234
+  APP__ADMIN__TOKEN: 371ea493-f047-42cf-825f-4098fb5b430a
+  APP__BASE_PATH: "/"
+
+  ELASTICSEARCH__ENGINE_SELECTOR: opensearch
+  ELASTICSEARCH__USERNAME: admin
+  ELASTICSEARCH__PASSWORD: Vaishnavi@1234
+
+  ELASTICSEARCH__URL: https://opensearch-cluster-master:9200
+  ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED: false
+
+  # MINIO
+  MINIO__ENDPOINT: opencti-1-minio
+
+  # RABBITMQ
+  RABBITMQ__HOSTNAME: opencti-1-rabbitmq
+  RABBITMQ__PORT_MANAGEMENT: 15672
+  RABBITMQ__PORT: 5672
+  RABBITMQ__USERNAME: user
+  RABBITMQ__PASSWORD: ChangeMe
+
+  # REDIS
+  REDIS__HOSTNAME: opencti-1-redis-master
+  REDIS__PORT: 6379
+  REDIS__MODE: single
+
+  
+  # METRICS AND HEALTHCHECK
+  APP__TELEMETRY__METRICS__ENABLED: true
+  APP__HEALTH_ACCESS_KEY: e9953373-8445-4a1f-b9c0-a2d442df0839
+
+readyChecker:
+  enabled: true
+  repository: busybox
+  pullPolicy: IfNotPresent
+  tag: latest
+  retries: 30
+  timeout: 5
+  services:
+  - name: opensearch
+    port: 9200
+    address: opensearch-cluster-master 
+  - name: minio
+    port: 9000
+  - name: rabbitmq
+    port: 5672
+  - name: redis-master
+    port: 6379
+  
+initContainers: 
+    - name: my-container
+      image: busybox
+      command: ['sh', '-c', 'echo "Hello, World!"']
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 4000
+  
+terminationGracePeriodSeconds: 30
+
+
+worker:
+  enabled: true
+
+  replicaCount: 1
+
+  image:
+    repository: opencti/worker
+    pullPolicy: IfNotPresent
+    tag: "6.6.18"
+
+  initContainers: 
+      - name: my-container
+        image: busybox
+        command: ['sh', '-c', 'echo "Hello, World!"']
+
+  service:
+    type: ClusterIP
+    clusterIP: None
+
+opensearch:
+  enabled: true
+
+  # roles:
+  # - master
+  # - ingest
+  # - data
+  # - remote_cluster_client
+
+  opensearchJavaOpts: "-Xmx512M -Xms512M"
+
+  # config:
+  #   opensearch.yml: |
+  #     plugins:
+  #       security:
+  #         ssl:
+  #           http:
+  #             enabled: true
+
+  securityConfig:
+    enabled: true
+
+  # singleNode: true
+  # nodeGroup: "master"
+  # # masterService: "opensearch-cluster-master"
+
+  # networkHost: "0.0.0.0"
+
+  # enableServiceLinks: true
+
+  # protocol: http
+  # httpPort: 9200
+  # transportPort: 9300
+  # metricsPort: 9600
+
+  networkPolicy:
+    create: true
+    http:
+      enabled: true
+
+  # service:
+  #   type: ClusterIP
+  #   httpPortName: http
+  #   transportPortName: transport
+  #   metricsPortName: metrics
+
+  extraEnvs: 
+    - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+      value: Vaishnavi@1234
+
+
+
+elasticsearch:
+  enabled: false
+  extraEnvVars:
+    - name: ES_JAVA_OPTS
+      value: "-Xms512M -Xmx512M"
+  master:
+    masterOnly: true
+    replicaCount: 1
+    persistence:
+      enabled: false
+    resources:
+      requests:
+        cpu: 2
+        memory: 512Mi
+      limits:
+        cpu: 3
+        memory: 1024Mi
+  data:
+    replicaCount: 1
+
+    persistence:
+      enabled: false
+    resources:
+      requests:
+        cpu: 2
+        memory: 512Mi
+      limits:
+        cpu: 3
+        memory: 1024Mi
+  
+minio:
+  enabled: true
+
+  mode: standalone
+
+  auth:
+    rootUser: ChangeMe
+    rootPassword: ChangeMe
+
+rabbitmq:
+  enabled: true
+
+  replicaCount: 1
+
+  clustering:
+    enabled: false
+
+  auth:
+    username: user
+    password: ChangeMe
+
+redis:
+  enabled: true
+
+  architecture: standalone
+  auth:
+    enabled: false
+  
+connectors:
+  # - name: crowdstrike
+  #   enabled: true
+  #   replicas: 1
+  #   image: 
+  #     repository: opencti/connector-crowdstrike
+  #     tag: latest
+    
+  #   env:
+  #     OPENCTI_URL: "http://opencti-1-server:80"
+  #     OPENCTI_TOKEN: "371ea493-f047-42cf-825f-4098fb5b430a"
+  #     CONNECTOR_ID: "crowdstrike-connector"
+  #     CONNECTOR_NAME: "CrowdStrike"
+  #     CONNECTOR_SCOPE: "crowdstrike"
+  #     CONNECTOR_LOG_LEVEL: "error"
+  #     CROWDSTRIKE_BASE_URL: "https://api.crowdstrike.com"
+  #     CROWDSTRIKE_CLIENT_ID: ChangeMe
+  #     CROWDSTRIKE_CLIENT_SECRET: ChangeMe
+  #     CROWDSTRIKE_TLP: amber+strict
+  #     CROWDSTRIKE_CREATE_OBSERVABLES: true
+  #     CROWDSTRIKE_CREATE_INDICATORS: true
+  #     CROWDSTRIKE_INDICATOR_START_TIMESTAMP: "0"
+  #     CROWDSTRIKE_INDICATOR_EXCLUDE_TYPES: "hash_ion,hash_md5,hash_sha1"
+  #     CROWDSTRIKE_DEFAULT_X_OPENCTI_SCORE: "50"
+  #     CROWDSTRIKE_INDICATOR_LOW_SCORE: "40"
+  #     CROWDSTRIKE_INDICATOR_LOW_SCORE_LABELS: "MaliciousConfidence/Low"
+  #     CROWDSTRIKE_INDICATOR_MEDIUM_SCORE: "60"
+  #     CROWDSTRIKE_INDICATOR_MEDIUM_SCORE_LABELS: "MaliciousConfidence/Medium"
+  #     CROWDSTRIKE_INDICATOR_HIGH_SCORE: "80"
+  #     CROWDSTRIKE_INDICATOR_HIGH_SCORE_LABELS: "MaliciousConfidence/High"
+  #     CROWDSTRIKE_NO_FILE_TRIGGER_IMPORT: "true"
+  #     CROWDSTRIKE_ACTOR_START_TIMESTAMP: "0"
+  #     CROWDSTRIKE_REPORT_START_TIMESTAMP: "0"
+  #     CONNECTOR_DURATION_PERIOD: "PT30M"
+  #     CROWDSTRIKE_REPORT_STATUS: New
+
+  - name: import-document
+    enabled: true
+    replicas: 1
+    image: 
+      repository: opencti/connector-import-document
+      tag: latest
+    
+    env:
+      OPENCTI_URL: http://opencti-1-server:80
+      OPENCTI_TOKEN: ChangeMe
+      CONNECTOR_ID: ChangeMe
+      CONNECTOR_NAME: ImportDocument
+      CONNECTOR_VALIDATE_BEFORE_IMPORT: true
+      CONNECTOR_SCOPE: application/pdf,text/plain,text/html,text/markdown
+      CONNECTOR_LOG_LEVEL: error
+      CONNECTOR_TYPE: INTERNAL_IMPORT_FILE
+      IMPORT_DOCUMENT_CREATE_INDICATOR: false
+
+
+
+
+      
