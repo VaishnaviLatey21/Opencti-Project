@@ -1,0 +1,65 @@
+clusterName: "opensearch-cluster"
+nodeGroup: "master"
+
+singleNode: false
+
+masterService: "opensearch-cluster-master"
+
+roles:
+  - master
+  - ingest
+  - data
+  - remote_cluster_client
+
+replicas: 3
+
+global:
+  dockerRegistry: ""
+
+extraEnvs: 
+   - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+     value: Vaishnavi@1234
+
+image:
+  repository: "opensearchproject/opensearch"
+  tag: ""
+  pullPolicy: "IfNotPresent"
+
+opensearchJavaOpts: "-Xmx512M -Xms512M"
+
+resources:
+  requests:
+    cpu: "1000m"
+    memory: "1Gi"
+  limits:
+    cpu: "1"
+    memory: "2Gi"
+
+networkHost: "0.0.0.0"
+
+rbac:
+  create: false
+  automountServiceAccountToken: false
+
+persistence:
+  enabled: true
+  enableInitChown: true
+  accessModes:
+    - ReadWriteOnce
+  size: 8Gi
+  annotations: {}
+
+enableServiceLinks: true
+
+protocol: https
+httpPort: 9200
+transportPort: 9300
+metricsPort: 9600
+
+service:
+  type: ClusterIP
+  httpPortName: http
+  transportPortName: transport
+  metricsPortName: metrics
+
+
