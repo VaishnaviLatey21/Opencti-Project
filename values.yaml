@@ -250,8 +250,8 @@ connectors:
     
     env:
       OPENCTI_URL: http://opencti-server:80
-      OPENCTI_TOKEN: ChangeMe
-      CONNECTOR_ID: ChangeMe
+      OPENCTI_TOKEN: 371ea493-f047-42cf-825f-4098fb5b430a
+      CONNECTOR_ID: 1234
       CONNECTOR_NAME: ImportDocument
       CONNECTOR_VALIDATE_BEFORE_IMPORT: true
       CONNECTOR_SCOPE: application/pdf,text/plain,text/html,text/markdown
