@@ -19,8 +19,8 @@ env:
   APP__BASE_PATH: "/"
 
   ELASTICSEARCH__ENGINE_SELECTOR: opensearch
-  ELASTICSEARCH__USERNAME: admin
-  ELASTICSEARCH__PASSWORD: Vaishnavi@1234
+  # ELASTICSEARCH__USERNAME: admin
+  # ELASTICSEARCH__PASSWORD: Vaishnavi@1234
 
   ELASTICSEARCH__URL: https://opensearch-cluster-master:9200
   ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED: false
@@ -45,6 +45,10 @@ env:
   APP__TELEMETRY__METRICS__ENABLED: true
   APP__HEALTH_ACCESS_KEY: e9953373-8445-4a1f-b9c0-a2d442df0839
 
+envFrom:
+  - secretRef:
+      name: opencti-app-secret
+      
 readyChecker:
   enabled: true
   repository: busybox
@@ -141,9 +145,9 @@ opensearch:
   #   transportPortName: transport
   #   metricsPortName: metrics
 
-  extraEnvs: 
-    - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
-      value: Vaishnavi@1234
+  # extraEnvs: 
+  #   - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+  #     value: Vaishnavi@1234
 
 
 
