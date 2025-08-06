@@ -145,9 +145,12 @@ opensearch:
   #   transportPortName: transport
   #   metricsPortName: metrics
 
-  # extraEnvs: 
-  #   - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
-  #     value: Vaishnavi@1234
+  extraEnvs: 
+    - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: opencti-app-secret
+          key: OPENSEARCH_INITIAL_ADMIN_PASSWORD
 
 
 
