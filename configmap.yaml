@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opencti-app-config
+  namespace: opencti
+data:
+  APP__ADMIN__EMAIL: admin@opencti.io
+  APP__BASE_PATH: "/"
+
+  ELASTICSEARCH__ENGINE_SELECTOR: opensearch
+
+  ELASTICSEARCH__URL: https://opensearch-cluster-master:9200
+  ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED: false
+
+  # MINIO
+  MINIO__ENDPOINT: opencti-minio
+
+  # RABBITMQ
+  RABBITMQ__HOSTNAME: opencti-rabbitmq
+  RABBITMQ__PORT_MANAGEMENT: 15672
+  RABBITMQ__PORT: 5672
+  RABBITMQ__USERNAME: user
+  RABBITMQ__PASSWORD: ChangeMe
+
+  # REDIS
+  REDIS__HOSTNAME: opencti-redis-master
+  REDIS__PORT: 6379
+  REDIS__MODE: single
+
+  
+  # METRICS AND HEALTHCHECK
+  APP__TELEMETRY__METRICS__ENABLED: true
+  APP__HEALTH_ACCESS_KEY: e9953373-8445-4a1f-b9c0-a2d442df0839
+
+  # Import document connector 
+  OPENCTI_URL: http://opencti-server:80
+  OPENCTI_TOKEN: 371ea493-f047-42cf-825f-4098fb5b430a
+  CONNECTOR_ID: 1234
+  CONNECTOR_NAME: ImportDocument
+  CONNECTOR_VALIDATE_BEFORE_IMPORT: true
+  CONNECTOR_SCOPE: application/pdf,text/plain,text/html,text/markdown
+  CONNECTOR_LOG_LEVEL: error
+  CONNECTOR_TYPE: INTERNAL_IMPORT_FILE
+  IMPORT_DOCUMENT_CREATE_INDICATOR: false
+
