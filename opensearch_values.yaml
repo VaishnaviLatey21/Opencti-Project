@@ -21,12 +21,13 @@ extraEnvs:
      value: Vaishnavi@1234
 
 image:
-  repository: "opensearchproject/opensearch"
-  tag: ""
+  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+  tag: "latest"
   pullPolicy: "IfNotPresent"
 
-imagePullSecrets: []
-
+imagePullSecrets:
+    - name: ecr-secret
+    
 opensearchJavaOpts: "-Xmx2G -Xms2G" 
 
 resources:
