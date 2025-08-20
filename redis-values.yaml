@@ -169,8 +169,8 @@ replica:
     enabled: true
     minReplicas: 2
     maxReplicas: 6
-    targetCPU: 75
-    targetMemory: 80
+    targetCPU: "75"
+    targetMemory: "80"
 
   serviceAccount:
     create: true
@@ -277,8 +277,8 @@ metrics:
     interval: 30s
     scrapeTimeout: 10s
     podTargetLabels: []
-    sampleLimit: 0
-    targetLimit: 0
+    sampleLimit: false
+    targetLimit: false
     
   podMonitor:
     port: metrics
