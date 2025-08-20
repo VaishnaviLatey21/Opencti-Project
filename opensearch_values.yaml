@@ -86,7 +86,7 @@ startupProbe:
   timeoutSeconds: 5
   failureThreshold: 60
 
-livenessProbe: {}
+livenessProbe: 
   periodSeconds: 20
   timeoutSeconds: 5
   failureThreshold: 5
