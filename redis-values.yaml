@@ -3,9 +3,8 @@ global:
     password: "Redis@123"
 
 image:
-  registry: docker.io
-  repository: bitnami/redis
-  tag: 8.2.1-debian-12-r0
+  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+  tag: "redis-8.2.1"
   pullPolicy: IfNotPresent
 
 architecture: replication
@@ -208,9 +207,8 @@ tls:
 metrics:
   enabled: true
   image:
-    registry: docker.io
-    repository: bitnami/redis-exporter
-    tag: 1.75.0-debian-12-r1
+    repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+    tag: "redis-exporter-1.75.0"
     pullPolicy: IfNotPresent
 
   # containerPorts:
