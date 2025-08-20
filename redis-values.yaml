@@ -1,11 +1,17 @@
 global:
   redis:
     password: "Redis@123"
+  
+  security:
+    allowInsecureImages: true
+
 
 image:
-  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
-  tag: "redis-8.2.1"
+  registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com
+  repository: opencti-image-repo
+  tag: redis-8.2.1
   pullPolicy: IfNotPresent
+
 
 architecture: replication
 
@@ -207,8 +213,9 @@ tls:
 metrics:
   enabled: true
   image:
-    repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
-    tag: "redis-exporter-1.75.0"
+    registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com
+    repository: opencti-image-repo
+    tag: redis-exporter-1.75.0
     pullPolicy: IfNotPresent
 
   # containerPorts:
