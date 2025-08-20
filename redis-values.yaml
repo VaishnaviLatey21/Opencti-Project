@@ -11,7 +11,7 @@ image:
 architecture: replication
 
 auth:
-  enabled: true
+  enabled: false
   password: ""
   existingSecret: "redis-auth" 
 
