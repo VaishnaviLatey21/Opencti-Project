@@ -1,12 +1,13 @@
 global:
   redis:
     password: "Redis@123"
-  
   security:
     allowInsecureImages: true
-
-imagePullSecrets:
+  imagePullSecrets:
   - name: ecr-creds
+
+
+
 
 image:
   registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com
