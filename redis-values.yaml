@@ -271,7 +271,7 @@ metrics:
 
   serviceMonitor:
     port: http-metrics
-    enabled: true
+    enabled: false
     namespace: ""
     tlsConfig: {}
     interval: 30s
