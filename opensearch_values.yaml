@@ -22,23 +22,25 @@ extraEnvs:
 
 image:
   repository: "opensearchproject/opensearch"
-  tag: ""
+  tag: "3.2"
   pullPolicy: "IfNotPresent"
 
-opensearchJavaOpts: "-Xmx512M -Xms512M"
+imagePullSecrets: []
+
+opensearchJavaOpts: "-Xmx2G -Xms2G" 
 
 resources:
   requests:
-    cpu: "1000m"
-    memory: "1Gi"
-  limits:
-    cpu: "1"
+    cpu: "2000m"
     memory: "2Gi"
+  limits:
+    cpu: "4"
+    memory: "8Gi"
 
 networkHost: "0.0.0.0"
 
 rbac:
-  create: false
+  create: true
   automountServiceAccountToken: false
 
 persistence:
@@ -49,7 +51,7 @@ persistence:
   size: 8Gi
   annotations: {}
 
-enableServiceLinks: true
+enableServiceLinks: false
 
 protocol: https
 httpPort: 9200
@@ -62,4 +64,64 @@ service:
   transportPortName: transport
   metricsPortName: metrics
 
+updateStrategy: RollingUpdate
 
+podSecurityContext:
+  fsGroup: 1000
+  runAsUser: 1000
+
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+  # readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+
+startupProbe:
+  tcpSocket:
+    port: 9200
+  initialDelaySeconds: 20
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 60
+
+livenessProbe: {}
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 5
+  successThreshold: 1
+  initialDelaySeconds: 30
+  tcpSocket:
+    port: 9200
+
+readinessProbe:
+  tcpSocket:
+    port: 9200
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  initialDelaySeconds: 20
+
+ingress:
+  enabled: false
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  path: /
+  hosts:
+    - chart-example.local
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+networkPolicy:
+  create: false
+  http:
+    enabled: false
+
+# serviceAccount:
+#   create: true
+#   name: opensearch-sa
+#   automountServiceAccountToken: false
