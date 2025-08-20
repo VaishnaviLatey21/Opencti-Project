@@ -1,12 +1,12 @@
-replicaCount: 1
+replicaCount: 1  # static scaling (fixed number of Pods)
 
 image:
-  repository: opencti/platform                                                                                                         
+  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
   pullPolicy: IfNotPresent
-  tag: "6.6.18"
+  tag: "platform-6.6.18"
 
 serviceAccount:
-  create: true
+  create: false
   name: "opencti-sa"                  
 
 testConnection: true
@@ -45,9 +45,126 @@ env:
   APP__TELEMETRY__METRICS__ENABLED: true
   APP__HEALTH_ACCESS_KEY: e9953373-8445-4a1f-b9c0-a2d442df0839
 
-envFrom:
-  - secretRef:
-      name: opencti-app-secret
+
+envFromConfigMap: 
+  APP__ADMIN__EMAIL:
+   name: opencti-app-config
+   key: APP__ADMIN__EMAIL
+  APP__BASE_PATH:
+   name: opencti-app-config
+   key: APP__BASE_PATH
+  ELASTICSEARCH__ENGINE_SELECTOR:
+   name: opencti-app-config
+   key: ELASTICSEARCH__ENGINE_SELECTOR
+  ELASTICSEARCH__URL:
+   name: opencti-app-config
+   key: ELASTICSEARCH__URL
+  ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED:
+   name: opencti-app-config
+   key: ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED
+  MINIO__ENDPOINT:
+   name: opencti-app-config
+   key: MINIO__ENDPOINT
+  RABBITMQ__HOSTNAME:
+   name: opencti-app-config
+   key: RABBITMQ__HOSTNAME
+  RABBITMQ__PORT_MANAGEMENT:
+   name: opencti-app-config
+   key: RABBITMQ__PORT_MANAGEMENT
+  RABBITMQ__PORT:
+   name: opencti-app-config
+   key: RABBITMQ__PORT
+  REDIS__HOSTNAME:
+   name: opencti-app-config
+   key: REDIS__HOSTNAME
+  REDIS__PORT:
+   name: opencti-app-config
+   key: REDIS__PORT
+  REDIS__MODE:
+   name: opencti-app-config
+   key: REDIS__MODE
+  APP__TELEMETRY__METRICS__ENABLED:
+   name: opencti-app-config
+   key: APP__TELEMETRY__METRICS__ENABLED
+  OPENCTI_URL:
+   name: opencti-app-config
+   key: OPENCTI_URL
+  CONNECTOR_ID:
+   name: opencti-app-config
+   key: CONNECTOR_ID
+  CONNECTOR_NAME:
+   name: opencti-app-config
+   key: CONNECTOR_NAME
+  CONNECTOR_VALIDATE_BEFORE_IMPORT:
+   name: opencti-app-config
+   key: CONNECTOR_VALIDATE_BEFORE_IMPORT
+  CONNECTOR_SCOPE:
+   name: opencti-app-config
+   key: CONNECTOR_SCOPE
+  CONNECTOR_LOG_LEVEL:
+   name: opencti-app-config
+   key: CONNECTOR_LOG_LEVEL
+  CONNECTOR_TYPE:
+   name: opencti-app-config
+   key: CONNECTOR_TYPE
+  IMPORT_DOCUMENT_CREATE_INDICATOR:
+   name: opencti-app-config
+   key: IMPORT_DOCUMENT_CREATE_INDICATOR
+
+envFromSecrets: 
+  ELASTICSEARCH__USERNAME:
+    name: opencti-app-secret
+    key: ELASTICSEARCH__USERNAME
+  ELASTICSEARCH__PASSWORD:
+    name: opencti-app-secret
+    key: ELASTICSEARCH__PASSWORD
+
+livenessProbe:
+  enabled: true
+  failureThreshold: 3
+  initialDelaySeconds: 180
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 5
+
+readinessProbe:
+  enabled: true
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 1
+
+startupProbe:
+  enabled: true
+  failureThreshold: 30
+  initialDelaySeconds: 180
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 5
+
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 2000
+
+resources:
+  requests:
+    cpu: 1
+    memory: "1Gi"
+  limits:
+    cpu: "2000m"
+    memory: "4Gi"
+
+autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
+  enabled: true
+  minReplicas: 2   # HA (at least 2 pods, so one can fail without downtime).
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+  targetMemoryUtilizationPercentage: 80
+
+
+      
       
 readyChecker:
   enabled: true
@@ -86,9 +203,9 @@ worker:
   replicaCount: 1
 
   image:
-    repository: opencti/worker
+    repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
     pullPolicy: IfNotPresent
-    tag: "6.6.18"
+    tag: "worker-6.6.18"
 
   initContainers: 
       - name: my-container
@@ -206,7 +323,7 @@ rabbitmq:
     password: ChangeMe
 
 redis:
-  enabled: true
+  enabled: false
 
   architecture: standalone
   auth:
@@ -252,8 +369,8 @@ connectors:
     enabled: true
     replicas: 1
     image: 
-      repository: opencti/connector-import-document
-      tag: latest
+      repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+      tag: "connector-import-document-latest"
     
     env:
       OPENCTI_URL: http://opencti-server:80
