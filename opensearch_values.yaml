@@ -22,7 +22,7 @@ extraEnvs:
 
 image:
   repository: "opensearchproject/opensearch"
-  tag: "3.2"
+  tag: ""
   pullPolicy: "IfNotPresent"
 
 imagePullSecrets: []
