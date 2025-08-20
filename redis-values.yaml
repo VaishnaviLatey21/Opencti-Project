@@ -213,7 +213,7 @@ metrics:
     tag: 1.75.0-debian-12-r1
     pullPolicy: IfNotPresent
 
-  containerPorts:
+  # containerPorts:
 
   startupProbe:
     enabled: false
