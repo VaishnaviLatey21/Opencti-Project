@@ -31,11 +31,11 @@ opensearchJavaOpts: "-Xmx2G -Xms2G"
 
 resources:
   requests:
-    cpu: "250m"
+    cpu: "1000m"
     memory: "2Gi"
   limits:
-    cpu: "1"
-    memory: "4Gi"
+    cpu: "2000m"
+    memory: "8Gi"
 
 networkHost: "0.0.0.0"
 
