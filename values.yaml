@@ -150,7 +150,7 @@ podSecurityContext:
 
 resources:
   requests:
-    cpu: 1
+    cpu: "1"
     memory: "1Gi"
   limits:
     cpu: "2000m"
@@ -217,7 +217,7 @@ worker:
     clusterIP: None
 
 opensearch:
-  enabled: true
+  enabled: false
 
   # roles:
   # - master
@@ -302,7 +302,7 @@ elasticsearch:
         memory: 1024Mi
   
 minio:
-  enabled: true
+  enabled: false
 
   mode: standalone
 
@@ -311,7 +311,7 @@ minio:
     rootPassword: ChangeMe
 
 rabbitmq:
-  enabled: true
+  enabled: false
 
   replicaCount: 1
 
@@ -366,7 +366,7 @@ connectors:
   #     CROWDSTRIKE_REPORT_STATUS: New
 
   - name: import-document
-    enabled: true
+    enabled: false
     replicas: 1
     image: 
       repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
