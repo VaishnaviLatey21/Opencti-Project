@@ -11,9 +11,9 @@ image:
 architecture: replication
 
 auth:
-  enabled: false
-  password: ""
-  existingSecret: "redis-auth" 
+  enabled: true
+  password: "Redis@123"
+  existingSecret: "" 
 
 
 master:
