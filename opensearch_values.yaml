@@ -11,7 +11,7 @@ roles:
   - data
   - remote_cluster_client
 
-replicas: 3
+replicas: 1
 
 global:
   dockerRegistry: ""
