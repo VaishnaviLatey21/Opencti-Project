@@ -150,7 +150,7 @@ podSecurityContext:
 
 resources:
   requests:
-    cpu: 1
+    cpu: "1"
     memory: "1Gi"
   limits:
     cpu: "2000m"
@@ -283,10 +283,10 @@ elasticsearch:
       enabled: false
     resources:
       requests:
-        cpu: 2
+        cpu: "2"
         memory: 512Mi
       limits:
-        cpu: 3
+        cpu: "3"
         memory: 1024Mi
   data:
     replicaCount: 1
@@ -295,10 +295,10 @@ elasticsearch:
       enabled: false
     resources:
       requests:
-        cpu: 2
+        cpu: "2"
         memory: 512Mi
       limits:
-        cpu: 3
+        cpu: "3"
         memory: 1024Mi
   
 minio:
