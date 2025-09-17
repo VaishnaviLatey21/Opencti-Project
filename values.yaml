@@ -371,15 +371,12 @@ connectors:
   #     CONNECTOR_DURATION_PERIOD: "PT30M"
   #     CROWDSTRIKE_REPORT_STATUS: New
 
-  - name: import-document
-    enabled: true
-    replicas: 1
-    image: 
-      repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
-      tag: "connector-import-document-latest"
-    
-    imagePullSecrets:
-      - name: ecr-secret
+  # - name: import-document
+    # enabled: true
+      # replicas: 1
+      # image: 
+      # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+        # tag: "connector-import-document-latest"
     
     env:
       OPENCTI_URL: http://opencti-server:80
@@ -391,7 +388,6 @@ connectors:
       CONNECTOR_LOG_LEVEL: error
       CONNECTOR_TYPE: INTERNAL_IMPORT_FILE
       IMPORT_DOCUMENT_CREATE_INDICATOR: false
-
 
 
 
