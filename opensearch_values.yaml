@@ -20,12 +20,24 @@ extraEnvs:
    - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
      value: Vaishnavi@1234
 
+envFrom: []
+# - secretRef:
+#     name: env-secret
+# - configMapRef:
+#     name: config-map
+
 image:
   repository: "opensearchproject/opensearch"
   tag: ""
   pullPolicy: "IfNotPresent"
 
 imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  name: opensearch-sa
+  automountServiceAccountToken: false
+
 
 opensearchJavaOpts: "-Xmx2G -Xms2G" 
 
@@ -121,7 +133,4 @@ networkPolicy:
   http:
     enabled: false
 
-# serviceAccount:
-#   create: true
-#   name: opensearch-sa
-#   automountServiceAccountToken: false
+
