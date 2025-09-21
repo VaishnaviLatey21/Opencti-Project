@@ -44,10 +44,10 @@ opensearchJavaOpts: "-Xmx2G -Xms2G"
 resources:
   requests:
     cpu: "250m"
-    memory: "2Gi"
+    memory: "1Gi"
   limits:
     cpu: "1"
-    memory: "4Gi"
+    memory: "2Gi"
 
 networkHost: "0.0.0.0"
 
