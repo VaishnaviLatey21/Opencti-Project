@@ -24,7 +24,7 @@ extraEnvs:
   - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
     valueFrom:
       secretKeyRef:
-        name: dev/opencti
+        name: dev-opencti
         key: OPENSEARCH_INITIAL_ADMIN_PASSWORD
 
 envFrom: []

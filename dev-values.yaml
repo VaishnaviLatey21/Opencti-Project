@@ -112,10 +112,10 @@ envFromConfigMap:
 
 envFromSecrets: 
   ELASTICSEARCH__USERNAME:
-    name: dev/opencti
+    name: dev-opencti
     key: ELASTICSEARCH__USERNAME
   ELASTICSEARCH__PASSWORD:
-    name: dev/opencti
+    name: dev-opencti
     key: ELASTICSEARCH__PASSWORD
 
 readyChecker:
@@ -262,7 +262,7 @@ opensearch:
     - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: dev/opencti
+          name: dev-opencti
           key: OPENSEARCH_INITIAL_ADMIN_PASSWORD
 
 
