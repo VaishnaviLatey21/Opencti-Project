@@ -1,7 +1,8 @@
 replicaCount: 1  # static scaling (fixed number of Pods)
 
 image:
-  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+  # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+  repository: opencti/platform                                                                                                         
   pullPolicy: IfNotPresent
   tag: "platform-6.6.18"
 
@@ -116,10 +117,10 @@ envFromConfigMap:
 
 envFromSecrets: 
   ELASTICSEARCH__USERNAME:
-    name: opencti-app-secret
+    name: dev-opencti
     key: ELASTICSEARCH__USERNAME
   ELASTICSEARCH__PASSWORD:
-    name: opencti-app-secret
+    name: dev-opencti
     key: ELASTICSEARCH__PASSWORD
 
 livenessProbe:
@@ -206,7 +207,8 @@ worker:
   replicaCount: 1
 
   image:
-    repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+    # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+    repository: opencti/worker
     pullPolicy: IfNotPresent
     tag: "worker-6.6.18"
 
@@ -272,7 +274,7 @@ opensearch:
     - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: opencti-app-secret
+          name: dev-opencti
           key: OPENSEARCH_INITIAL_ADMIN_PASSWORD
 
 
