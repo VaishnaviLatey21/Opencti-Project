@@ -1,49 +1,22 @@
-replicaCount: 1
+replicaCount: 1  # static scaling (fixed number of Pods)
 
 image:
+  # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
   repository: opencti/platform                                                                                                         
   pullPolicy: IfNotPresent
-  tag: "6.6.18"
+  tag: "platform-6.6.18"
+
+imagePullSecrets:
+  - name: ecr-secret
 
 serviceAccount:
-  create: true
+  create: false
   name: "opencti-sa"                  
 
 testConnection: true
 
-env:
-  # APP OPENCTI
-  APP__ADMIN__EMAIL: admin@opencti.io
-  APP__ADMIN__PASSWORD: Test1234
-  APP__ADMIN__TOKEN: 371ea493-f047-42cf-825f-4098fb5b430a
-  APP__BASE_PATH: "/"
+# env: 
 
-  ELASTICSEARCH__ENGINE_SELECTOR: opensearch
-  # ELASTICSEARCH__USERNAME: admin
-  # ELASTICSEARCH__PASSWORD: Vaishnavi@1234
-
-  ELASTICSEARCH__URL: https://opensearch-cluster-master:9200
-  ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED: false
-
-  # MINIO
-  MINIO__ENDPOINT: opencti-1-minio
-
-  # RABBITMQ
-  RABBITMQ__HOSTNAME: opencti-1-rabbitmq
-  RABBITMQ__PORT_MANAGEMENT: 15672
-  RABBITMQ__PORT: 5672
-  RABBITMQ__USERNAME: user
-  RABBITMQ__PASSWORD: ChangeMe
-
-  # REDIS
-  REDIS__HOSTNAME: opencti-1-redis-master
-  REDIS__PORT: 6379
-  REDIS__MODE: single
-
-  
-  # METRICS AND HEALTHCHECK
-  APP__TELEMETRY__METRICS__ENABLED: true
-  APP__HEALTH_ACCESS_KEY: e9953373-8445-4a1f-b9c0-a2d442df0839
 
 envFromConfigMap: 
   APP__ADMIN__EMAIL:
@@ -117,24 +90,15 @@ envFromSecrets:
   ELASTICSEARCH__PASSWORD:
     name: dev-opencti
     key: ELASTICSEARCH__PASSWORD
-
-readyChecker:
-  enabled: true
-  repository: busybox
-  pullPolicy: IfNotPresent
-  tag: latest
-  retries: 30
-  timeout: 5
-  services:
-  - name: opensearch
-    port: 9200
-    address: opensearch-cluster-master 
-  - name: minio
-    port: 9000
-  - name: rabbitmq
-    port: 5672
-  - name: redis-master
-    port: 6379
+  APP__ADMIN__PASSWORD:
+    name: dev-opencti
+    key: APP__ADMIN__PASSWORD
+  APP__ADMIN__TOKEN:
+    name: dev-opencti
+    key: APP__ADMIN__TOKEN
+  APP__HEALTH_ACCESS_KEY:
+    name: dev-opencti
+    key: APP__HEALTH_ACCESS_KEY
 
 livenessProbe:
   enabled: true
@@ -175,10 +139,31 @@ resources:
 
 autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
   enabled: true
-  minReplicas: 2   # HA (at least 2 pods, so one can fail without downtime).
+  minReplicas: 1   # HA (at least 2 pods, so one can fail without downtime).
   maxReplicas: 10
   targetCPUUtilizationPercentage: 75
   targetMemoryUtilizationPercentage: 80
+
+
+      
+      
+readyChecker:
+  enabled: true
+  repository: busybox
+  pullPolicy: IfNotPresent
+  tag: latest
+  retries: 30
+  timeout: 5
+  services:
+  - name: opensearch
+    port: 9200
+    address: opensearch-cluster-master 
+  - name: minio
+    port: 9000
+  - name: rabbitmq
+    port: 5672
+  - name: redis-master
+    port: 6379
   
 initContainers: 
     - name: my-container
@@ -199,9 +184,13 @@ worker:
   replicaCount: 1
 
   image:
+    # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
     repository: opencti/worker
     pullPolicy: IfNotPresent
-    tag: "6.6.18"
+    tag: "worker-6.6.18"
+
+  imagePullSecrets:
+    - name: ecr-secret
 
   initContainers: 
       - name: my-container
@@ -213,89 +202,12 @@ worker:
     clusterIP: None
 
 opensearch:
-  enabled: true
-
-  # roles:
-  # - master
-  # - ingest
-  # - data
-  # - remote_cluster_client
-
-  opensearchJavaOpts: "-Xmx512M -Xms512M"
-
-  # config:
-  #   opensearch.yml: |
-  #     plugins:
-  #       security:
-  #         ssl:
-  #           http:
-  #             enabled: true
-
-  securityConfig:
-    enabled: true
-
-  # singleNode: true
-  # nodeGroup: "master"
-  # # masterService: "opensearch-cluster-master"
-
-  # networkHost: "0.0.0.0"
-
-  # enableServiceLinks: true
-
-  # protocol: http
-  # httpPort: 9200
-  # transportPort: 9300
-  # metricsPort: 9600
-
-  networkPolicy:
-    create: true
-    http:
-      enabled: true
-
-  # service:
-  #   type: ClusterIP
-  #   httpPortName: http
-  #   transportPortName: transport
-  #   metricsPortName: metrics
-
-  extraEnvs:
-    - name: OPENSEARCH_INITIAL_ADMIN_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: dev-opencti
-          key: OPENSEARCH_INITIAL_ADMIN_PASSWORD
-
+  enabled: false
 
 
 elasticsearch:
   enabled: false
-  extraEnvVars:
-    - name: ES_JAVA_OPTS
-      value: "-Xms512M -Xmx512M"
-  master:
-    masterOnly: true
-    replicaCount: 1
-    persistence:
-      enabled: false
-    resources:
-      requests:
-        cpu: 2
-        memory: 512Mi
-      limits:
-        cpu: 3
-        memory: 1024Mi
-  data:
-    replicaCount: 1
 
-    persistence:
-      enabled: false
-    resources:
-      requests:
-        cpu: 2
-        memory: 512Mi
-      limits:
-        cpu: 3
-        memory: 1024Mi
   
 minio:
   enabled: true
@@ -319,7 +231,7 @@ rabbitmq:
     password: ChangeMe
 
 redis:
-  enabled: true
+  enabled: false
 
   architecture: standalone
   auth:
@@ -365,20 +277,19 @@ connectors:
   #   enabled: true
   #   replicas: 1
   #   image: 
-  #     repository: opencti/connector-import-document
-  #     tag: latest
+  #   repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
+  #   tag: "connector-import-document-latest"
     
   #   env:
-  #     OPENCTI_URL: http://opencti-1-server:80
-  #     OPENCTI_TOKEN: ChangeMe
-  #     CONNECTOR_ID: ChangeMe
+  #     OPENCTI_URL: http://opencti-server:80
+  #     OPENCTI_TOKEN: 371ea493-f047-42cf-825f-4098fb5b430a
+  #     CONNECTOR_ID: 1234
   #     CONNECTOR_NAME: ImportDocument
   #     CONNECTOR_VALIDATE_BEFORE_IMPORT: true
   #     CONNECTOR_SCOPE: application/pdf,text/plain,text/html,text/markdown
   #     CONNECTOR_LOG_LEVEL: error
   #     CONNECTOR_TYPE: INTERNAL_IMPORT_FILE
   #     IMPORT_DOCUMENT_CREATE_INDICATOR: false
-
 
 
 
