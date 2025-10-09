@@ -162,7 +162,7 @@ resources:
 
 autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
   enabled: true
-  minReplicas: 2   # HA (at least 2 pods, so one can fail without downtime).
+  minReplicas: 1   # HA (at least 2 pods, so one can fail without downtime).
   maxReplicas: 10
   targetCPUUtilizationPercentage: 75
   targetMemoryUtilizationPercentage: 80
