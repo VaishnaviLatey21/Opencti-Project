@@ -225,7 +225,7 @@ worker:
     clusterIP: None
 
 opensearch:
-  enabled: true
+  enabled: false
 
   # roles:
   # - master
