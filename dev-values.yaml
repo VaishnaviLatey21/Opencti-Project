@@ -219,7 +219,7 @@ minio:
     rootPassword: ChangeMe
 
 rabbitmq:
-  enabled: true
+  enabled: false
 
   replicaCount: 1
 
