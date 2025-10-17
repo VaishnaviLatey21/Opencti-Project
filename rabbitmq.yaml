@@ -1,0 +1,23 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: opencti-rabbitmq
+  namespace: opencti1
+spec:
+  replicas: 1
+  persistence:
+    storageClassName: standard   
+    storage: 1Gi
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 250m
+    limits:
+      memory: 512Mi
+      cpu: 500m
+  rabbitmq:
+    additionalConfig: |
+      default_user = user
+      default_pass = password
+  service:
+    type: ClusterIP
