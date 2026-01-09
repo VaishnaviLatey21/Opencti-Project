@@ -6,8 +6,8 @@ image:
   pullPolicy: IfNotPresent
   tag: "platform-6.6.18"
 
-imagePullSecrets:
-  - name: ecr-secret
+# imagePullSecrets:
+#   - name: ecr-secret
 
 serviceAccount:
   create: false
@@ -232,8 +232,8 @@ worker:
     pullPolicy: IfNotPresent
     tag: "worker-6.6.18"
 
-  imagePullSecrets:
-    - name: ecr-secret
+  # imagePullSecrets:
+  #   - name: ecr-secret
 
   podLabels:
     app: opencti
