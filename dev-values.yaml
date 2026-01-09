@@ -165,14 +165,14 @@ autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
   targetCPUUtilizationPercentage: 75
   targetMemoryUtilizationPercentage: 80
 
-nodeSelector:
-  workload: application
+# nodeSelector:
+#   workload: application
 
-tolerations:
-  - key: "workload"
-    operator: "Equal"
-    value: "application"
-    effect: "NoSchedule"
+# tolerations:
+#   - key: "workload"
+#     operator: "Equal"
+#     value: "application"
+#     effect: "NoSchedule"
 
 affinity:
   podAntiAffinity:
@@ -191,7 +191,7 @@ topologySpreadConstraints:
         app: opencti
 
 readyChecker:
-  enabled: true
+  enabled: false
   repository: busybox
   pullPolicy: IfNotPresent
   tag: latest
