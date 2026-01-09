@@ -15,8 +15,6 @@ serviceAccount:
 
 testConnection: true
 
-# env: 
-
 
 envFromConfigMap: 
   APP__ADMIN__EMAIL:
@@ -145,8 +143,6 @@ autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
   targetMemoryUtilizationPercentage: 80
 
 
-      
-      
 readyChecker:
   enabled: true
   repository: busybox

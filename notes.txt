@@ -59,5 +59,10 @@ nodeSelector, tolerations, affinity, topologySpreadConstraints
 Opensearch pending -
 ingress, tls, 
 ecr, image scanning
-secret manager
 logging
+
+
+changes to be made -
+alternative for imagePullSecrets
+add s3 in place of minio
+add rabbitmq Operator 
