@@ -1,8 +1,8 @@
-replicaCount: 1  # static scaling (fixed number of Pods)
+replicaCount: 2  # HA by default in prod (HPA will scale further)
 
 image:
-  # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
-  repository: opencti/platform                                                                                                         
+  repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti/platform                                                                                                      
+  # repository: opencti/platform                                                                                                         
   pullPolicy: IfNotPresent
   tag: "platform-6.6.18"
 
@@ -14,6 +14,15 @@ serviceAccount:
   name: "opencti-sa"                  
 
 testConnection: true
+
+podLabels:
+  app: opencti
+  component: server
+  environment: prod
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "4000"
 
 
 envFromConfigMap: 
@@ -80,6 +89,12 @@ envFromConfigMap:
   IMPORT_DOCUMENT_CREATE_INDICATOR:
    name: opencti-app-config
    key: IMPORT_DOCUMENT_CREATE_INDICATOR
+  S3__BUCKET_NAME:
+    name: opencti-app-config
+    key: S3__BUCKET_NAME
+  S3__REGION:
+    name: opencti-app-config
+    key: S3__REGION
 
 envFromSecrets: 
   ELASTICSEARCH__USERNAME:
@@ -123,9 +138,17 @@ startupProbe:
   timeoutSeconds: 5
 
 podSecurityContext:
+  runAsNonRoot: true
   runAsUser: 1000
   runAsGroup: 1000
   fsGroup: 2000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
 
 resources:
   requests:
@@ -137,11 +160,35 @@ resources:
 
 autoscaling:   # dynamic scaling (Pod count adjusts based on CPU/memory usage).
   enabled: true
-  minReplicas: 1   # HA (at least 2 pods, so one can fail without downtime).
+  minReplicas: 2   # HA (at least 2 pods, so one can fail without downtime).
   maxReplicas: 10
   targetCPUUtilizationPercentage: 75
   targetMemoryUtilizationPercentage: 80
 
+nodeSelector:
+  workload: application
+
+tolerations:
+  - key: "workload"
+    operator: "Equal"
+    value: "application"
+    effect: "NoSchedule"
+
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app: opencti
+        topologyKey: kubernetes.io/hostname
+
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app: opencti
 
 readyChecker:
   enabled: true
@@ -153,7 +200,7 @@ readyChecker:
   services:
   - name: opensearch
     port: 9200
-    address: opensearch-cluster-master 
+    # address: opensearch-cluster-master 
   - name: minio
     port: 9000
   - name: rabbitmq
@@ -177,16 +224,21 @@ terminationGracePeriodSeconds: 30
 worker:
   enabled: true
 
-  replicaCount: 1
+  replicaCount: 2
 
   image:
-    # repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti-image-repo                                                                                                       
-    repository: opencti/worker
+    repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti/platform                                                                                                    
+    # repository: opencti/worker
     pullPolicy: IfNotPresent
     tag: "worker-6.6.18"
 
   imagePullSecrets:
     - name: ecr-secret
+
+  podLabels:
+    app: opencti
+    component: worker
+    environment: prod
 
   initContainers: 
       - name: my-container
@@ -206,7 +258,7 @@ elasticsearch:
 
   
 minio:
-  enabled: true
+  enabled: false
 
   mode: standalone
 
@@ -233,7 +285,7 @@ redis:
   auth:
     enabled: false
   
-connectors:
+connectors: []
   # - name: crowdstrike
   #   enabled: true
   #   replicas: 1
