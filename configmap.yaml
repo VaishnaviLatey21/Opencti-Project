@@ -12,6 +12,9 @@ data:
   ELASTICSEARCH__URL: https://opensearch-cluster-master:9200
   ELASTICSEARCH__SSL__REJECT_UNAUTHORIZED: "false"
 
+  S3__BUCKET_NAME: opencti-prod-test
+  S3__REGION: ap-south-1
+
   # MINIO
   MINIO__ENDPOINT: opencti-minio
 
