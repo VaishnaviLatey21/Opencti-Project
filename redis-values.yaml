@@ -217,7 +217,7 @@ metrics:
     - name: ecr-creds
   image:
     registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com
-    repository: opencti-image-repo
+    repository: opencti/platform
     tag: redis-exporter-1.75.0
     pullPolicy: IfNotPresent
 
