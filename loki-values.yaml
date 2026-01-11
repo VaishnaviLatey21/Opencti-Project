@@ -1,8 +1,7 @@
+deploymentMode: SingleBinary
+
 loki:
   auth_enabled: false
-
-  storage:
-    type: filesystem
 
   commonConfig:
     replication_factor: 1
@@ -30,3 +29,13 @@ singleBinary:
   persistence:
     enabled: true
     size: 10Gi
+
+# Explicitly disable scalable targets
+read:
+  replicas: 0
+
+write:
+  replicas: 0
+
+backend:
+  replicas: 0
