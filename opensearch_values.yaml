@@ -35,7 +35,7 @@ envFrom: []
 
 image:
   repository: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti/platform
-  tag: opensearch-2.13.0
+  tag: "2.13.0"
   pullPolicy: "IfNotPresent"
 
 imagePullSecrets: []
