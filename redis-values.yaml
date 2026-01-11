@@ -8,11 +8,9 @@ global:
 
 
 
-
 image:
-  registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com
-  repository: opencti-image-repo
-  tag: redis-8.2.1
+  registry: 897729112054.dkr.ecr.ap-south-1.amazonaws.com/opencti/platform
+  tag: redis-7.2
   pullPolicy: IfNotPresent
 
 
