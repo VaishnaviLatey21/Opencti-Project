@@ -3,6 +3,13 @@ deploymentMode: SingleBinary
 loki:
   auth_enabled: false
 
+  storage:
+    type: filesystem
+    bucketNames:
+      chunks: loki-chunks
+      ruler: loki-ruler
+      admin: loki-admin
+
   commonConfig:
     replication_factor: 1
 
@@ -30,7 +37,7 @@ singleBinary:
     enabled: true
     size: 10Gi
 
-# Explicitly disable scalable targets
+# 🚫 Disable scalable components explicitly
 read:
   replicas: 0
 
