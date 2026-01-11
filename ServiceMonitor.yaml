@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: opencti
+  namespace: observability
+spec:
+  selector:
+    matchLabels:
+      app: opencti
+  namespaceSelector:
+    matchNames:
+      - opencti
+  endpoints:
+  - port: http
+    interval: 30s

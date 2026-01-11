@@ -6,8 +6,8 @@ image:
   pullPolicy: IfNotPresent
   tag: "platform-6.6.18"
 
-# imagePullSecrets:
-#   - name: ecr-secret
+imagePullSecrets:
+  - name: ecr-secret
 
 serviceAccount:
   create: false
@@ -95,6 +95,9 @@ envFromConfigMap:
   S3__REGION:
     name: opencti-app-config
     key: S3__REGION
+  S3__ENDPOINT:
+    name: opencti-app-config
+    key: S3__ENDPOINT
 
 envFromSecrets: 
   ELASTICSEARCH__USERNAME:
@@ -220,7 +223,19 @@ service:
   
 terminationGracePeriodSeconds: 30
 
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: opencti.company.com
+      paths:
+        - /
+  tls:
+    - secretName: opencti-tls
+      hosts:
+        - opencti.company.com
 
+        
 worker:
   enabled: true
 
