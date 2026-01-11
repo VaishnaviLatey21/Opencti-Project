@@ -14,6 +14,7 @@ data:
 
   S3__BUCKET_NAME: opencti-prod-test
   S3__REGION: ap-south-1
+  S3__ENDPOINT: s3.amazonaws.com
 
   # MINIO
   MINIO__ENDPOINT: opencti-minio

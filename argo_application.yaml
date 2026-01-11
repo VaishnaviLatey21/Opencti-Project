@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: opencti
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://gitlab.com/Vaishnavi.21/opencti.git
+    targetRevision: prod
+    path: helm/opencti
+    helm:
+      valueFiles:
+        - dev-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: opencti
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
