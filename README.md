@@ -82,25 +82,37 @@ All dependencies are deployed in a **separate Kubernetes namespace** (`opencti-d
 
 ### 2. Deploy Core Dependencies
 # OpenSearch
+
+```bash
 helm install opensearch opensearch/opensearch \
   -n opencti-deps \
   -f dependencies/opensearch/opensearch-values.yaml
+```
 
 # Redis
+
+```bash
 helm install redis bitnami/redis \
   -n opencti-deps \
   -f dependencies/redis/redis-values.yaml
+```
 
 # RabbitMQ Operator
+
+```bash
 kubectl apply -f https://github.com/rabbitmq/cluster-operator/releases/latest/download/cluster-operator.yml
 kubectl apply -f dependencies/rabbitmq/rabbitmqcluster.yaml
+```
 
 ---
 
 ### 3. Deploy OpenCTI Application
+
+```bash
 helm install opencti helm/opencti \
   -n opencti-prod \
   -f helm/opencti/prod-values.yaml
+``` 
 
 ---
 
